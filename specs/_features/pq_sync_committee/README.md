@@ -44,6 +44,7 @@ validation rule and 2/3 for applying an update.
 - [Light client full node](./light-client/full-node.md)
 - [Light client networking](./light-client/p2p-interface.md)
 - [Design decisions and open questions](./design-decisions.md)
+- [Draft EIP](../../../eip-drafts/pq-sync-committee.md), not submitted
 
 ## Building and testing
 
