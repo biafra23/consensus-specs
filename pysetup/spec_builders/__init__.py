@@ -15,6 +15,7 @@ from .gloas import GloasSpecBuilder
 from .heze import HezeSpecBuilder
 from .phase0 import Phase0SpecBuilder
 from .pq import PQSpecBuilder
+from .pq_sync_committee import PQSyncCommitteeSpecBuilder
 
 spec_builders = {
     builder.fork: builder
@@ -36,5 +37,6 @@ spec_builders = {
         EIP8205SpecBuilder,
         PQSpecBuilder,
         EIP8453SpecBuilder,
+        PQSyncCommitteeSpecBuilder,
     )
 }

@@ -16,6 +16,7 @@ EIP8198 = "eip8198"
 EIP8205 = "eip8205"
 PQ = "pq"
 EIP8453 = "eip8453"
+PQ_SYNC_COMMITTEE = "pq_sync_committee"
 
 
 # The helper functions that are used when defining constants
