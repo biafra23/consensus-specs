@@ -10,6 +10,7 @@ from eth_consensus_specs.test.helpers.execution_payload import (
 from eth_consensus_specs.test.helpers.forks import (
     get_fork_version,
     get_previous_fork_version,
+    has_sync_committee,
     is_post_altair,
     is_post_bellatrix,
     is_post_deneb,
@@ -173,7 +174,7 @@ def create_genesis_state(spec, validator_balances, activation_threshold, builder
     state.validators = validators
     state.balances = balances
 
-    if is_post_altair(spec) and not is_post_pq(spec):
+    if has_sync_committee(spec):
         # Fill in sync committees
         # Note: A duplicate committee is assigned for the current and next committee at genesis
         state.current_sync_committee = spec.get_next_sync_committee(state)

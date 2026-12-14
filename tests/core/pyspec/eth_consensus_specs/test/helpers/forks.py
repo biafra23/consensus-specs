@@ -13,6 +13,7 @@ from .constants import (
     HEZE,
     PHASE0,
     PQ,
+    PQ_SYNC_COMMITTEE,
     PREVIOUS_FORK_OF,
 )
 
@@ -83,6 +84,18 @@ def is_post_eip8205(spec):
 
 def is_post_pq(spec):
     return is_post_fork(spec.fork, PQ)
+
+
+def is_post_pq_sync_committee(spec):
+    return is_post_fork(spec.fork, PQ_SYNC_COMMITTEE)
+
+
+def has_sync_committee(spec):
+    """
+    Whether the state of ``spec`` has sync committees: from Altair until PQ
+    removes them, and again from PQ Sync Committee.
+    """
+    return is_post_altair(spec) and (not is_post_pq(spec) or is_post_pq_sync_committee(spec))
 
 
 def has_explicit_fork_version(spec, fork) -> bool:

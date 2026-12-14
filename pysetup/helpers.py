@@ -42,6 +42,19 @@ def deprecate_sundry_functions(sundry_functions: str, deprecated_functions: set[
     return sundry_functions
 
 
+def collect_deprecated(builders: list, kind: str) -> set[str]:
+    """
+    Return the names of kind ``kind`` deprecated by ``builders``, which are
+    ordered from the oldest fork. A fork may reintroduce a name that an earlier
+    fork deprecated.
+    """
+    deprecated: set[str] = set()
+    for builder in builders:
+        deprecated |= getattr(builder, f"deprecate_{kind}")()
+        deprecated -= getattr(builder, f"reintroduce_{kind}")()
+    return deprecated
+
+
 def objects_to_spec(
     preset_name: str,
     spec_object: SpecObject,
@@ -101,15 +114,11 @@ def objects_to_spec(
         lambda fns, builder: builder.implement_optimizations(fns), builders, spec_object.functions
     )
     # Remove deprecated functions
-    deprecate_functions = reduce(
-        lambda obj, builder: obj.union(builder.deprecate_functions()), builders, set()
-    )
+    deprecate_functions = collect_deprecated(builders, "functions")
     functions = {k: v for k, v in functions.items() if k not in deprecate_functions}
     functions_spec = "\n\n\n".join(functions.values())
     # Remove deprecated containers
-    deprecate_containers = reduce(
-        lambda obj, builder: obj.union(builder.deprecate_containers()), builders, set()
-    )
+    deprecate_containers = collect_deprecated(builders, "containers")
     ordered_class_objects = {
         k: v for k, v in ordered_class_objects.items() if k not in deprecate_containers
     }
@@ -154,9 +163,7 @@ def objects_to_spec(
         elif isinstance(value, VariableDefinition):
             return value.type_name if value.type_name is not None else "int"
 
-    deprecate_config_vars = reduce(
-        lambda obj, builder: obj.union(builder.deprecate_config_vars()), builders, set()
-    )
+    deprecate_config_vars = collect_deprecated(builders, "config_vars")
     config_vars = {
         k: v for k, v in spec_object.config_vars.items() if k not in deprecate_config_vars
     }
@@ -214,17 +221,13 @@ def objects_to_spec(
     proof_engine_cls = reduce(lambda txt, builder: builder.proof_engine_cls() or txt, builders, "")
 
     # Remove deprecated constants
-    deprecate_constants = reduce(
-        lambda obj, builder: obj.union(builder.deprecate_constants()), builders, set()
-    )
+    deprecate_constants = collect_deprecated(builders, "constants")
     # constant_vars = {k: v for k, v in spec_object.constant_vars.items() if k not in deprecate_constants}
     filtered_ssz_dep_constants = {
         k: v for k, v in hardcoded_ssz_dep_constants.items() if k not in deprecate_constants
     }
     # Remove deprecated presets
-    deprecate_presets = reduce(
-        lambda obj, builder: obj.union(builder.deprecate_presets()), builders, set()
-    )
+    deprecate_presets = collect_deprecated(builders, "presets")
     # preset_vars = {k: v for k, v in spec_object.constant_vars.items() if k not in deprecate_constants}
     filtered_hardcoded_func_dep_presets = {
         k: v for k, v in hardcoded_func_dep_presets.items() if k not in deprecate_presets

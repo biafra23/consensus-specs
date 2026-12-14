@@ -77,3 +77,27 @@ class BaseSpecBuilder(ABC):
     @classmethod
     def deprecate_functions(cls) -> set[str]:
         return set()
+
+    # A later fork may bring back something that an earlier fork deprecated.
+    # Deprecations are applied in fork order, so a name that a fork reintroduces
+    # is kept unless a fork after it deprecates it again.
+
+    @classmethod
+    def reintroduce_constants(cls) -> set[str]:
+        return set()
+
+    @classmethod
+    def reintroduce_presets(cls) -> set[str]:
+        return set()
+
+    @classmethod
+    def reintroduce_config_vars(cls) -> set[str]:
+        return set()
+
+    @classmethod
+    def reintroduce_containers(cls) -> set[str]:
+        return set()
+
+    @classmethod
+    def reintroduce_functions(cls) -> set[str]:
+        return set()

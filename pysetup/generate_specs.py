@@ -12,6 +12,8 @@ from ruamel.yaml import YAML
 
 from pysetup.constants import PHASE0
 from pysetup.helpers import (
+    collect_deprecated,
+    collect_prev_forks,
     combine_spec_objects,
     dependency_order_class_objects,
     finalized_spec_object,
@@ -148,6 +150,10 @@ def collect_shared_types(
     }
 
     redefined = set(redefined)
+    # A type that the previous fork deprecated is not in its module. If this fork
+    # brings it back, it has to be declared again here.
+    previous_builders = [spec_builders[f] for f in collect_prev_forks(previous)[::-1]]
+    redefined |= set(definitions) & collect_deprecated(previous_builders, "containers")
     candidates = set(definitions) - redefined
     # Whatever is built from a redefined type is itself redefined. Settle it.
     while newly_redefined := {n for n in candidates if built_from[n] & redefined}:
