@@ -391,7 +391,7 @@ def spec_configured_state_test(conf, *, activate_at_genesis: bool = False):
         def wrapper(*args, spec: Spec, **kw):
             activate_forks = {
                 f"{f.upper()}_FORK_EPOCH": 0
-                for f in ALL_PHASES
+                for f in ALLOWED_TEST_RUNNER_FORKS
                 if f != PHASE0 and is_post_fork(spec.fork, f)
             }
             combined = {**activate_forks, **conf}
@@ -416,10 +416,10 @@ def config_fork_epoch_overrides(spec, state):
     if state.fork.current_version == spec.config.GENESIS_FORK_VERSION:
         return {}
 
-    for fork in ALL_PHASES:
+    for fork in ALLOWED_TEST_RUNNER_FORKS:
         if fork != PHASE0 and _check_current_version(spec, state, fork):
             overrides = {}
-            for f in ALL_PHASES:
+            for f in ALLOWED_TEST_RUNNER_FORKS:
                 if f != PHASE0 and is_post_fork(fork, f):
                     overrides[f.upper() + "_FORK_EPOCH"] = spec.GENESIS_EPOCH
             return overrides
