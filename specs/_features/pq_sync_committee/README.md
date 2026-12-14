@@ -24,7 +24,15 @@ selected by effective balance with repetition. What changes:
 - Light clients verify updates with the same statement and proof, and may follow
   the head between cadence slots with proposer signatures (informative).
 
-The design follows a Rust prototype. Links to it will be added.
+The design follows a Rust prototype: a light-client verifier (also built for
+wasm), a toy-chain simulator with real leanVM proofs, and measurements (proof
+sizes, proving and verify times, phone benchmarks), in
+[`rust/pq-sync`](https://github.com/biafra23/myotis-pq/tree/pq-sync-committee/rust/pq-sync)
+of a Myotis fork ([draft PR](https://github.com/biafra23/myotis-pq/pull/1)). The
+prototype's toy `BeaconState` has different generalized indices from this
+specification, and its light client requires 2/3 participation for every update,
+while this specification keeps Altair's `MIN_SYNC_COMMITTEE_PARTICIPANTS`
+validation rule and 2/3 for applying an update.
 
 ## Documents
 
