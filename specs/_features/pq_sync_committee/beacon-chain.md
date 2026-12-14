@@ -493,9 +493,7 @@ def process_sync_aggregate(state: BeaconState, sync_aggregate: SyncAggregate) ->
     committee_indices = [
         ValidatorIndex(all_pubkeys.index(pubkey)) for pubkey in state.current_sync_committee.pubkeys
     ]
-    for participant_index, participation_bit in zip(
-        committee_indices, committee_bits, strict=True
-    ):
+    for participant_index, participation_bit in zip(committee_indices, committee_bits, strict=True):
         if participation_bit:
             increase_balance(state, participant_index, participant_reward)
             increase_balance(state, get_beacon_proposer_index(state), proposer_reward)

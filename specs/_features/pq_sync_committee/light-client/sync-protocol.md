@@ -75,6 +75,7 @@ the Gloas constants hold. The containers carry the `SyncCommittee` and
 def finalized_root_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     # [Modified in PQSyncCommittee]
     # Light client data only exists from PQ_SYNC_COMMITTEE_FORK_EPOCH
+    assert compute_epoch_at_slot(slot) >= PQ_SYNC_COMMITTEE_FORK_EPOCH
     return FINALIZED_ROOT_GINDEX_GLOAS
 ```
 
@@ -86,6 +87,7 @@ def finalized_root_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
 def current_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     # [Modified in PQSyncCommittee]
     # Light client data only exists from PQ_SYNC_COMMITTEE_FORK_EPOCH
+    assert compute_epoch_at_slot(slot) >= PQ_SYNC_COMMITTEE_FORK_EPOCH
     return CURRENT_SYNC_COMMITTEE_GINDEX_GLOAS
 ```
 
@@ -97,6 +99,7 @@ def current_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
 def next_sync_committee_gindex_at_slot(slot: Slot) -> GeneralizedIndex:
     # [Modified in PQSyncCommittee]
     # Light client data only exists from PQ_SYNC_COMMITTEE_FORK_EPOCH
+    assert compute_epoch_at_slot(slot) >= PQ_SYNC_COMMITTEE_FORK_EPOCH
     return NEXT_SYNC_COMMITTEE_GINDEX_GLOAS
 ```
 
